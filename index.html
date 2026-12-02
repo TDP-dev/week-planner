@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week planner | Tim Pata</title>
+<meta name="description" content="A simple week planner that saves in your browser. Built with plain HTML, CSS and JavaScript by Tim Pata.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="back-room" href="https://tdp-dev.github.io/?back=planner" data-back>Back to the 3D room</a>
+    <nav class="top-links" aria-label="Project links">
+      <a href="https://github.com/TDP-dev/week-planner">Code on GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <h1>Week planner</h1>
+    <p class="lead">Plan the week, tick things off, and move whatever slips. It saves in this browser, so there is no account to make.</p>
+  </section>
+
+  <section class="bar" aria-label="Week">
+    <div class="week-nav">
+      <button class="round" id="prev-week" type="button" aria-label="Previous week"><span aria-hidden="true">&lsaquo;</span></button>
+      <h2 id="week-label" aria-live="polite"></h2>
+      <button class="round" id="next-week" type="button" aria-label="Next week"><span aria-hidden="true">&rsaquo;</span></button>
+      <button class="pill" id="this-week" type="button">This week</button>
+    </div>
+    <div class="progress">
+      <span id="progress-text"></span>
+      <span class="meter" aria-hidden="true"><i id="progress-fill"></i></span>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="Filters and shortcuts">
+    <div class="filters" id="filters" role="group" aria-label="Show a category"></div>
+    <button class="pill pill-strong" id="roll-over" type="button" hidden></button>
+  </section>
+
+  <p class="sample-note" id="sample-note" hidden>
+    This is a sample week so the planner isn't empty.
+    <button class="link-btn" id="clear-sample" type="button">Clear it and start fresh</button>
+  </p>
+
+  <div class="day-tabs" id="day-tabs" role="group" aria-label="Pick a day"></div>
+  <div class="week" id="week"></div>
+
+  <p class="hint">Click a task to change its day, time or category. On a computer you can also drag a task to another day.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="back-room" href="https://tdp-dev.github.io/?back=planner" data-back>Back to the 3D room</a>
+    <p>Your tasks are saved in this browser only. Nothing is sent anywhere.</p>
+    <p>Built by Tim Pata with Claude as a coding partner. <a href="https://github.com/TDP-dev/week-planner">See how it works on GitHub</a>.</p>
+  </div>
+</footer>
+
+<dialog class="editor" id="editor" aria-labelledby="editor-title">
+  <form id="editor-form" method="dialog">
+    <h2 id="editor-title">Edit task</h2>
+    <label>Task
+      <input id="edit-title" type="text" maxlength="120" required>
+    </label>
+    <div class="editor-row">
+      <label>Day
+        <input id="edit-date" type="date" required>
+      </label>
+      <label>Time (optional)
+        <input id="edit-time" type="time">
+      </label>
+    </div>
+    <label>Category
+      <select id="edit-category"></select>
+    </label>
+    <div class="editor-actions">
+      <button class="pill pill-danger" id="edit-delete" type="button">Delete</button>
+      <span class="spacer"></span>
+      <button class="pill" id="edit-cancel" type="button">Cancel</button>
+      <button class="pill pill-strong" id="edit-save" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="warp" aria-hidden="true"></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+<script>
+// Back to the portfolio: fade to the dark screen first, then load it.
+(function () {
+  var root = document.documentElement;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var simple = false;
+  try { simple = window.localStorage.getItem('tp-view') === 'simple'; } catch (e) { simple = false; }
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-back]'), function (link) {
+    // people who picked the simple view on my site don't land in the 3D room, so don't promise it
+    if (simple) { link.textContent = 'Back to portfolio'; }
+    link.addEventListener('click', function (event) {
+      if (calm || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) { return; }
+      event.preventDefault();
+      root.classList.add('is-leaving');
+      window.setTimeout(function () { window.location.href = link.href; }, 420);
+    });
+  });
+  // the browser's Back button can bring this page back still faded out, so undo that
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) { root.classList.remove('is-leaving'); }
+  });
+})();
+</script>
+</body>
+</html>
