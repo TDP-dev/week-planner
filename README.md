@@ -71,6 +71,6 @@ server, and there isn't one. Clearing your browser data clears the planner.
 
 ## Built with
 
-HTML, CSS and JavaScript. I built this with Claude as a coding partner.
+HTML, CSS and JavaScript.
 
 More of my work: [tdp-dev.github.io](https://tdp-dev.github.io)
